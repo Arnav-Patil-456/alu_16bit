@@ -1,0 +1,31 @@
+`timescale 1ns / 1ps
+
+module arithmatic_unit(
+input [15:0]a,[15:0]b,
+input rst,
+input [2:0]opt,
+output [15:0]out_arithmatic
+
+    );
+    reg [15:0]out;
+    always@(*) begin
+    if(rst)begin
+    out = 16'b0;
+    end
+    
+    else begin 
+    case(opt)
+     3'b001 : out = a+b;
+     3'b010 : out = a-b;
+     3'b011 : out = a*b;
+     3'b100 : out = a/b;
+     3'b101 : out = a%b;
+     
+     default : out = 16'b0;
+    endcase
+   end 
+   end 
+    assign out_arithmatic = out;
+    
+    
+endmodule
